@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokesolve - ¿Quién es este Pokémon?</title>
+    <style>
+        :root {
+            --poke-red: #ef5350;
+            --poke-blue: #2196F3;
+            --poke-dark: #333;
+            --bg-gray: #f0f2f5;
+            --success-green: #4caf50;
+            --fail-red: #d32f2f;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--bg-gray); 
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;     
+            min-height: 100vh;      
+            padding: 20px;           
+            box-sizing: border-box;
+        }
+        
+        .pokedex-card {
+            background: white;
+            border: 6px solid var(--poke-dark);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 12px 12px 0px var(--poke-dark);
+            max-width: 450px;
+            width: 95%;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 { color: var(--poke-red); margin: 0; text-transform: uppercase; letter-spacing: 2px; font-size: 1.8em; }
+        
+        .intentos-badge {
+            background: var(--poke-dark);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .datos { 
+            margin: 20px 0; 
+            width: 100%; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .pista { 
+            font-size: 1.05em; 
+            color: #444; 
+            background: #f9f9f9; 
+            padding: 12px; 
+            border-radius: 8px; 
+            margin: 10px 0;
+            border-left: 5px solid var(--poke-red);
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pista-especial { 
+            border-left-color: var(--poke-blue); 
+            background-color: #e3f2fd; 
+            font-weight: 500;
+        }
+
+        .tipos-container {
+            display: flex;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .tipo { 
+            background: var(--poke-dark); 
+            color: white; 
+            padding: 4px 12px; 
+            border-radius: 15px; 
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        hr { border: 0; border-top: 2px solid #eee; margin: 20px 0; width: 100%; }
+
+        .form-juego { 
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input[type="text"] {
+            width: 90%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            text-align: center;
+            outline: none;
+        }
+
+        .btn-comprobar {
+            background-color: var(--poke-dark);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 90%;
+            transition: 0.2s;
+        }
+
+        .btn-comprobar:hover { background-color: var(--poke-red); }
+
+        .resultado-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            width: 90%;
+        }
+
+        .exito { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        .btn-nuevo {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 14px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            color: white;
+            width: 80%;
+        }
+
+        .btn-exito { background-color: var(--success-green); box-shadow: 0 5px 0 #2e7d32; }
+        .btn-error { background-color: var(--fail-red); box-shadow: 0 5px 0 #8e1b1b; }
+
+        .nav-link { margin-top: 25px; display: block; color: #999; text-decoration: none; font-size: 0.9em; }
+
+        input::-webkit-calendar-picker-indicator {
+            display: none !important;
+            -webkit-appearance: none;
+        }
+
+        input[type="text"] {
+            padding-right: 12px;
+            padding-left: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pokedex-card">
+        <h1>POKESOLVE</h1>
+        <div class="intentos-badge">Fallos: {{ fallos }} / 5</div>
+        <hr>
+        
+        <div class="datos">
+            <div class="pista">
+                <strong>Tipo</strong> 
+                <div class="tipos-container">
+                    <span class="tipo">{{ pokemon.tipo_1 }}</span>
+                    {% if pokemon.tipo_2 %}<span class="tipo">{{ pokemon.tipo_2 }}</span>{% endif %}
+                </div>
+            </div>
+
+            <div class="pista">
+                <strong>Habilidades posibles</strong>
+                <span>{{ pokemon.habilidad_1 }}{% if pokemon.habilidad_2 %}, {{ pokemon.habilidad_2 }}{% endif %}{% if pokemon.habilidad_oculta %}, {{ pokemon.habilidad_oculta }}{% endif %}</span>
+            </div>
+
+            {% if fallos >= 2 %}
+                <div class="pista pista-especial">📍 <strong>Generación:</strong> {{ pokemon.generacion }}ª</div>
+            {% endif %}
+
+            {% if fallos >= 4 %}
+                <div class="pista pista-especial">🧬 <strong>Evolución:</strong> {{ pokemon.etapa }}</div>
+            {% endif %}
+        </div>
+
+        <hr>
+
+        {% if fallos < 5 and not 'Correcto' in resultado %}
+            <form method="POST" class="form-juego" id="form-pokemon">
+                {% csrf_token %}
+                <input type="hidden" name="pokemon_id" value="{{ pokemon.id }}">
+                <input type="text" name="intento" id="pokemon_input" list="pokemon_list" placeholder="¿Quién es?" autocomplete="off" required autofocus>
+                <datalist id="pokemon_list"></datalist>
+                <button type="submit" class="btn-comprobar">ADIVINAR</button>
+            </form>
+        {% endif %}
+
+        {% if resultado %}
+            <div class="resultado-box {% if 'Correcto' in resultado %}exito{% else %}error{% endif %}">
+                {{ resultado }}
+            </div>
+        {% endif %}
+
+        {% if 'Correcto' in resultado or fallos >= 5 %}
+            <a href="{% url 'pokemon_random' %}" class="btn-nuevo {% if 'Correcto' in resultado %}btn-exito{% else %}btn-error{% endif %}">
+                {% if 'Correcto' in resultado %}¡SIGUIENTE!{% else %}SIGUIENTE POKÉMON{% endif %}
+            </a>
+        {% endif %}
+        
+        <a href="{% url 'index' %}" class="nav-link">⬅ Volver al Menú</a>
+    </div>
+
+    <script>
+        const input = document.getElementById('pokemon_input');
+        const datalist = document.getElementById('pokemon_list');
+
+        if (input) {
+            input.addEventListener('input', async (e) => {
+                const texto = e.target.value;
+                if (texto.length < 2) {
+                    datalist.innerHTML = '';
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`/sugerencias/?term=${texto}`);
+                    const sugerencias = await response.json();
+                    
+                    datalist.innerHTML = ''; 
+                    sugerencias.forEach(nombre => {
+                        const option = document.createElement('option');
+                        option.value = nombre;
+                        datalist.appendChild(option);
+                    });
+                } catch (error) { console.error("Error en sugerencias"); }
+            });
+
+            input.addEventListener('change', function() {
+                const options = datalist.options;
+                for (let i = 0; i < options.length; i++) {
+                    if (options[i].value === this.value) {
+                        this.blur(); 
+                        break;
+                    }
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pokesolve - Bienvenido</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ef5350 50%, #ffffff 50%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 50%;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 12px solid #333;
+        }
+        h1 { color: #333; font-size: 1.8em; margin-bottom: 20px; }
+        .btn-jugar {
+            padding: 15px 30px;
+            background-color: #ef5350;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: transform 0.2s;
+            border: 3px solid #333;
+        }
+        .btn-jugar:hover {
+            transform: scale(1.1);
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>POKESOLVE</h1>
+        <!-- REVISA ESTA LÍNEA EN TU index.html -->
+        <a href="{% url 'pokemon_random' %}" class="btn-jugar">¡JUGAR!</a>
+    </div>
+
+</body>
+</html>
