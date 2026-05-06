@@ -6,33 +6,38 @@
     <title>Pokesolve - ¿Quién es este Pokémon?</title>
     <style>
         :root {
-            --poke-red: #ef5350;
-            --poke-blue: #2196F3;
-            --poke-dark: #333;
-            --bg-gray: #f0f2f5;
-            --success-green: #4caf50;
-            --fail-red: #d32f2f;
+            --poke-red: #ff5252;
+            --poke-blue: #4fc3f7;
+            --poke-dark: #121212;
+            --bg-gray: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text-main: #f0f0f0;
+            --text-muted: #aaaaaa;
+            --success-green: #66bb6a;
+            --fail-red: #ef5350;
+            --border-color: #444444;
         }
 
         body { 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
             background-color: var(--bg-gray); 
+            color: var(--text-main);
             margin: 0;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;     
-            min-height: 100vh;      
+            min-height: 100vh;           
             padding: 20px;           
             box-sizing: border-box;
         }
         
         .pokedex-card {
-            background: white;
-            border: 6px solid var(--poke-dark);
+            background: var(--card-bg);
+            border: 4px solid var(--poke-dark);
             border-radius: 20px;
             padding: 30px;
-            box-shadow: 12px 12px 0px var(--poke-dark);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
             max-width: 450px;
             width: 95%;
             margin-top: 20px;
@@ -40,19 +45,29 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
+            position: relative;
         }
 
-        h1 { color: var(--poke-red); margin: 0; text-transform: uppercase; letter-spacing: 2px; font-size: 1.8em; }
+        h1 { 
+            color: var(--poke-red); 
+            margin: 0; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            font-size: 1.8em;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+        }
         
         .intentos-badge {
             background: var(--poke-dark);
-            color: white;
+            color: var(--poke-red);
+            border: 1px solid var(--poke-red);
             padding: 5px 15px;
             border-radius: 20px;
             display: inline-block;
-            margin: 10px 0;
+            margin: 15px 0;
             font-size: 0.9em;
             font-weight: bold;
+            text-transform: uppercase;
         }
 
         .datos { 
@@ -60,16 +75,15 @@
             width: 100%; 
             display: flex;
             flex-direction: column;
-            align-items: center;
+            gap: 12px;
         }
         
         .pista { 
             font-size: 1.05em; 
-            color: #444; 
-            background: #f9f9f9; 
-            padding: 12px; 
-            border-radius: 8px; 
-            margin: 10px 0;
+            color: var(--text-main); 
+            background: rgba(255, 255, 255, 0.05); 
+            padding: 15px; 
+            border-radius: 10px; 
             border-left: 5px solid var(--poke-red);
             width: 100%;
             box-sizing: border-box;
@@ -80,26 +94,28 @@
 
         .pista-especial { 
             border-left-color: var(--poke-blue); 
-            background-color: #e3f2fd; 
+            background-color: rgba(79, 195, 247, 0.1); 
             font-weight: 500;
         }
 
         .tipos-container {
             display: flex;
-            gap: 5px;
-            margin-top: 5px;
+            gap: 8px;
+            margin-top: 10px;
         }
 
         .tipo { 
             background: var(--poke-dark); 
             color: white; 
-            padding: 4px 12px; 
-            border-radius: 15px; 
+            padding: 5px 15px; 
+            border-radius: 6px; 
             font-size: 0.85em;
             font-weight: bold;
+            text-transform: uppercase;
+            border: 1px solid #444;
         }
 
-        hr { border: 0; border-top: 2px solid #eee; margin: 20px 0; width: 100%; }
+        hr { border: 0; border-top: 1px solid #444; margin: 25px 0; width: 100%; }
 
         .form-juego { 
             width: 100%;
@@ -110,64 +126,86 @@
 
         input[type="text"] {
             width: 90%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
+            padding: 14px;
+            border: 2px solid #444;
+            background: #1e1e1e;
+            color: white;
+            border-radius: 10px;
             font-size: 1.1em;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             text-align: center;
             outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--poke-blue);
         }
 
         .btn-comprobar {
-            background-color: var(--poke-dark);
+            background-color: var(--poke-red);
             color: white;
-            padding: 12px 25px;
+            padding: 14px 25px;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             font-weight: bold;
             cursor: pointer;
             width: 90%;
-            transition: 0.2s;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .btn-comprobar:hover { background-color: var(--poke-red); }
+        .btn-comprobar:hover { 
+            background-color: #ff3333; 
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 82, 82, 0.3);
+        }
 
         .resultado-box {
-            margin-top: 15px;
+            margin-top: 20px;
             padding: 15px;
             border-radius: 10px;
             font-weight: bold;
             width: 90%;
+            box-sizing: border-box;
         }
 
-        .exito { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .exito { background-color: rgba(102, 187, 106, 0.2); color: #81c784; border: 1px solid #66bb6a; }
+        .error { background-color: rgba(239, 83, 80, 0.2); color: #e57373; border: 1px solid #ef5350; }
 
         .btn-nuevo {
             display: inline-block;
-            margin-top: 15px;
-            padding: 14px 30px;
+            margin-top: 20px;
+            padding: 15px 30px;
             text-decoration: none;
             font-weight: bold;
-            border-radius: 8px;
+            border-radius: 10px;
             color: white;
-            width: 80%;
+            width: 85%;
+            text-align: center;
+            transition: 0.3s;
         }
 
-        .btn-exito { background-color: var(--success-green); box-shadow: 0 5px 0 #2e7d32; }
-        .btn-error { background-color: var(--fail-red); box-shadow: 0 5px 0 #8e1b1b; }
+        .btn-exito { background-color: var(--success-green); box-shadow: 0 4px 0 #2e7d32; }
+        .btn-error { background-color: var(--fail-red); box-shadow: 0 4px 0 #8e1b1b; }
+        
+        .btn-nuevo:hover { transform: translateY(-2px); filter: brightness(1.1); }
 
-        .nav-link { margin-top: 25px; display: block; color: #999; text-decoration: none; font-size: 0.9em; }
+        .nav-link { 
+            margin-top: 30px; 
+            display: block; 
+            color: var(--text-muted); 
+            text-decoration: none; 
+            font-size: 0.9em; 
+            transition: 0.2s;
+        }
+        
+        .nav-link:hover { color: var(--poke-blue); }
 
+        /* Estilos del datalist */
         input::-webkit-calendar-picker-indicator {
-            display: none !important;
-            -webkit-appearance: none;
-        }
-
-        input[type="text"] {
-            padding-right: 12px;
-            padding-left: 12px;
+            filter: invert(1); /* Hace que el icono del dropdown sea visible en oscuro */
         }
     </style>
 </head>
@@ -189,15 +227,21 @@
 
             <div class="pista">
                 <strong>Habilidades posibles</strong>
-                <span>{{ pokemon.habilidad_1 }}{% if pokemon.habilidad_2 %}, {{ pokemon.habilidad_2 }}{% endif %}{% if pokemon.habilidad_oculta %}, {{ pokemon.habilidad_oculta }}{% endif %}</span>
+                <span style="margin-top: 8px; font-size: 0.9em; color: var(--text-muted);">
+                    {{ pokemon.habilidad_1 }}{% if pokemon.habilidad_2 %}, {{ pokemon.habilidad_2 }}{% endif %}{% if pokemon.habilidad_oculta %}, {{ pokemon.habilidad_oculta }}{% endif %}
+                </span>
             </div>
 
             {% if fallos >= 2 %}
-                <div class="pista pista-especial">📍 <strong>Generación:</strong> {{ pokemon.generacion }}ª</div>
+                <div class="pista pista-especial">
+                    <span>📍 <strong>Generación:</strong> {{ pokemon.generacion }}ª</span>
+                </div>
             {% endif %}
 
             {% if fallos >= 4 %}
-                <div class="pista pista-especial">🧬 <strong>Evolución:</strong> {{ pokemon.etapa }}</div>
+                <div class="pista pista-especial">
+                    <span>🧬 <strong>Evolución:</strong> {{ pokemon.etapa }}</span>
+                </div>
             {% endif %}
         </div>
 
